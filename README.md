@@ -1,25 +1,27 @@
-# Awesome AWS AI Engineering — Bedrock, AgentCore, Strands, SageMaker & MCP
+# Awesome AWS AI Engineering
 
 [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](LICENSE)
 
-Open-source repositories for building, deploying and running AI agents and LLM apps on AWS: Bedrock, AgentCore, Strands Agents, SageMaker, MCP servers, CDK, Terraform and serverless.
+Open-source repositories for building, deploying and running AI agents and LLM apps on AWS: Amazon Bedrock, Bedrock AgentCore, Strands Agents, SageMaker, AWS MCP servers, CDK, Terraform and serverless.
 
 AWS has a lot of official samples, and they're spread over several GitHub organisations. This list pulls the useful ones into one place and says when each is the right pick. Every entry is a public repository. Licences come from GitHub, and "see repository" means GitHub couldn't classify the licence file, so read it before you adopt the project. Also check each repo's last update before you depend on it; AWS sample repos change names and get replaced often.
 
 ## Contents
 
-- [Start here](#start-here)
-- [Agents on AWS](#agents-on-aws)
+- [Which AWS tool do I need?](#which-aws-tool-do-i-need)
+- [AI agents on AWS: AgentCore and Strands](#ai-agents-on-aws-agentcore-and-strands)
 - [Bedrock and model access](#bedrock-and-model-access)
 - [SageMaker and ML infrastructure](#sagemaker-and-ml-infrastructure)
 - [Infrastructure as code](#infrastructure-as-code)
 - [Serverless and backend runtime](#serverless-and-backend-runtime)
+- [FAQ](#faq)
 - [Contributing](#contributing)
 - [Related lists](#related-lists)
+- [Related repositories](#related-repositories)
 
-## Start here
+## Which AWS tool do I need?
 
 | You want to | Look at |
 |---|---|
@@ -30,7 +32,7 @@ AWS has a lot of official samples, and they're spread over several GitHub organi
 | Train or host your own model | [SageMaker Python SDK](https://github.com/aws/sagemaker-python-sdk) and the [SageMaker examples](https://github.com/aws/amazon-sagemaker-examples). |
 | Describe all of it as code | [AWS CDK](https://github.com/aws/aws-cdk) or [Terraform and OpenTofu](#infrastructure-as-code). |
 
-## Agents on AWS
+## AI agents on AWS: AgentCore and Strands
 
 - [AgentCore samples](https://github.com/awslabs/agentcore-samples) — The official examples for Amazon Bedrock AgentCore, AWS's managed runtime for agents. Start here for hosting, memory, gateway and identity patterns. Apache-2.0.
 - [AgentCore Python SDK](https://github.com/aws/bedrock-agentcore-sdk-python) — Wraps an agent written with any framework so it can run on AgentCore. Apache-2.0.
@@ -75,6 +77,20 @@ AWS has a lot of official samples, and they're spread over several GitHub organi
 - [Lambda Web Adapter](https://github.com/aws/aws-lambda-web-adapter) — Run an ordinary web app, such as FastAPI or Express, on Lambda without rewriting it. Apache-2.0.
 - [Serverless patterns](https://github.com/aws-samples/serverless-patterns) — A big collection of small, working serverless architectures to copy from. Licence: see repository.
 
+## FAQ
+
+### What is Amazon Bedrock AgentCore?
+
+AWS's managed runtime for agents. The official [AgentCore samples](https://github.com/awslabs/agentcore-samples) cover hosting, memory, gateway and identity patterns, and the [AgentCore CLI](https://github.com/aws/agentcore-cli) creates and deploys agents.
+
+### Do I need Strands Agents or AgentCore, or both?
+
+[Strands Agents](https://github.com/strands-agents/harness-sdk) is an open-source SDK for writing the agent, and it isn't tied to one model provider. AgentCore is where an agent runs; the [AgentCore Python SDK](https://github.com/aws/bedrock-agentcore-sdk-python) wraps an agent written with any framework so it can run there. Many projects use both.
+
+### How do I let an AI agent call AWS services?
+
+Through the [AWS MCP servers](https://github.com/awslabs/mcp), a collection of MCP servers that give an agent access to AWS documentation and services.
+
 ## Contributing
 
 Suggestions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it's short. One project per pull request, a public repository, and one honest sentence about when to pick it.
@@ -82,4 +98,15 @@ Suggestions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it's sho
 ## Related lists
 
 - [Awesome](https://github.com/sindresorhus/awesome) — the index of awesome lists this one follows.
+
+## Related repositories
+
 - [AI Engineering Toolkit](https://github.com/arslanramay/ai-engineering-toolkit) — the wider list of tools for agents, MCP, RAG, local models and evaluation.
+- [Awesome GCP AI Engineering](https://github.com/arslanramay/awesome-gcp-ai-engineering) — the same kind of list for Google Cloud: ADK, A2A, Gemini, Vertex AI and Cloud Run.
+- [Awesome TypeScript AI Agents](https://github.com/arslanramay/awesome-typescript-ai-agents) — the same kind of list for agents built in TypeScript and Node.js.
+- [Claude Code Engineering Playbook](https://github.com/arslanramay/claude-code-engineering-playbook) — global CLAUDE.md rules, hooks and skills for Claude Code, each with the reason behind it.
+- [Production AI Backend](https://github.com/arslanramay/production-ai-backend) — a tested FastAPI reference service for putting an LLM behind an API: API keys, rate limits, idempotency, retries, streaming and evals.
+- [AI Agent Frameworks Compared](https://github.com/arslanramay/ai-agent-frameworks-compared) — one research-assistant agent built eight ways, with measured results and a decision guide.
+- [RAG Pipeline Cookbook](https://github.com/arslanramay/rag-pipeline-cookbook) — a RAG pipeline built from scratch in plain Python, from chunking to retrieval evals.
+- [MCP Server Cookbook](https://github.com/arslanramay/mcp-server-cookbook) — runnable lessons for building, securing, testing and deploying MCP servers in Python and TypeScript.
+- [LLM Evals and Guardrails Guide](https://github.com/arslanramay/llm-evals-and-guardrails-guide) — tested Python code for evals on LLM apps, RAG and agents, and guardrails against prompt injection.
